@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Ingreso 2027 - INFRAMEN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Nueva Paleta Cyberpunk Gold & Violet */
+        :root {
+            --bg-dark: #07050a;
+            --bg-card: rgba(20, 15, 30, 0.85);
+            --neon-gold: #ffd700;
+            --neon-violet: #a855f7;
+            --neon-pink: #f43f5e;
+            --neon-cyan: #06b6d4;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            
+            --glow-gold: 0 0 15px rgba(255, 215, 0, 0.6);
+            --glow-violet: 0 0 20px rgba(168, 85, 247, 0.6);
+            --glow-cyan: 0 0 15px rgba(6, 182, 212, 0.6);
+        }
+
+        /* Estilos Generales */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Rajdhani', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.08) 0%, transparent 40%);
+        }
+
+        h1, h2, h3, .logo-title {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* 1. Encabezado */
+        header {
+            background: rgba(7, 5, 10, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 1rem 6%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 25px rgba(255, 215, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            filter: drop-shadow(var(--glow-gold));
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--neon-gold);
+            text-shadow: var(--glow-gold);
+            line-height: 1.1;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--neon-gold);
+            text-shadow: var(--glow-gold);
+        }
+
+        .btn-cta {
+            background: transparent;
+            color: var(--neon-gold);
+            border: 2px solid var(--neon-gold);
+            padding: 0.6rem 1.4rem;
+            border-radius: 4px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: var(--glow-gold);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            background: var(--neon-gold);
+            color: var(--bg-dark);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .btn-violet {
+            color: var(--neon-violet);
+            border-color: var(--neon-violet);
+            box-shadow: var(--glow-violet);
+        }
+
+        .btn-violet:hover {
+            background: var(--neon-violet);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.9);
+        }
+
+        /* 2. Hero Section */
+        .hero {
+            padding: 120px 6% 90px;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, rgba(7,5,10,0.4) 0%, var(--bg-dark) 100%),
+                        url('https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+        }
+
+        .hero-institution {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: var(--neon-cyan);
+            text-shadow: var(--glow-cyan);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5), 0 0 20px var(--neon-violet);
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 750px;
+            margin: 0 auto 35px;
+            font-weight: 500;
+        }
+
+        /* Secciones Generales */
+        section {
+            padding: 80px 6%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            text-shadow: var(--glow-violet);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--neon-gold);
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* 3. Oferta Académica */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 8px;
+            padding: 30px 25px;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: var(--neon-gold);
+            box-shadow: var(--glow-gold);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            filter: drop-shadow(0 0 8px var(--neon-gold));
+        }
+
+        .card h3 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+
+        /* 4. Beneficios */
+        .benefits-section {
+            background: rgba(20, 15, 30, 0.6);
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefit-item {
+            background: rgba(7, 5, 10, 0.85);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 25px 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 700;
+            color: #fff;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            border-color: var(--neon-violet);
+            box-shadow: var(--glow-violet);
+            transform: scale(1.04);
+        }
+
+        /* 5. Formulario */
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            box-shadow: var(--glow-violet);
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--neon-gold);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: rgba(7, 5, 10, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--neon-gold);
+            box-shadow: var(--glow-gold);
+        }
+
+        .form-group select option {
+            background: var(--bg-dark);
+            color: #fff;
+        }
+
+        .error-message {
+            color: var(--neon-pink);
+            font-size: 0.85rem;
+            display: none;
+            margin-top: 6px;
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(244, 63, 94, 0.5);
+        }
+
+        /* 6. Testimonios */
+        .testimonial-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .testimonial-card p {
+            color: var(--text-main);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .user-info h4 {
+            color: var(--neon-cyan);
+            font-size: 1rem;
+        }
+
+        .user-info span {
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        /* 7. Footer */
+        footer {
+            background-color: #030205;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 50px 6% 20px;
+            color: var(--text-dim);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-content h4 {
+            color: var(--neon-gold);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Encabezado -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon">🎓</div>
+            <div class="logo-text">
+                <span class="logo-title">INFRAMEN</span>
+                <span class="logo-subtitle">Instituto Nacional General Francisco Menéndez</span>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#oferta">Programas</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+            </ul>
+        </nav>
+        <a href="#registro" class="btn-cta btn-violet">Inscríbete Ahora</a>
+    </header>
+
+    <!-- 2. Sección Principal (Hero) -->
+    <section id="inicio" class="hero">
+        <div class="hero-institution">Instituto Nacional General Francisco Menéndez</div>
+        <h1>Oferta Académica Nuevo Ingreso 2027</h1>
+        <p>Inicia tu formación técnica especializada. Capacítate en las áreas tecnológicas con mayor demanda profesional del país.</p>
+        <a href="#registro" class="btn-cta" style="font-size: 1rem; padding: 0.8rem 2rem;">Solicitar Información</a>
+    </section>
+
+    <!-- 3. Oferta Académica 2027 -->
+    <section id="oferta">
+        <h2 class="section-title">Programas Académicos</h2>
+        <p class="section-subtitle">&lt; Selecciona tu Especialidad &gt;</p>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">💻</div>
+                <h3>Técnico en Desarrollo de Software</h3>
+                <p>Crea aplicaciones web, sistemas de bases de datos y soluciones de código con estándares modernos.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌐</div>
+                <h3>Técnico en Redes Informáticas</h3>
+                <p>Diseña, administra y asegura la infraestructura de redes y servidores empresariales.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎨</div>
+                <h3>Técnico en Diseño Multimedia</h3>
+                <p>Diseña experiencias interactivas, modelado en 3D y contenido audiovisual profesional.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h3>Técnico en Ciberseguridad</h3>
+                <p>Defiende entornos digitales, analiza vulnerabilidades y gestiona la seguridad de la información.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Beneficios -->
+    <section id="beneficios" class="benefits-section">
+        <h2 class="section-title">Beneficios Institucionales</h2>
+        <p class="section-subtitle" style="color: var(--neon-violet);">&lt; Ventajas de Estudiar en INFRAMEN &gt;</p>
+        <div class="benefits-list">
+            <div class="benefit-item">👨‍🏫<br>Docentes Especializados</div>
+            <div class="benefit-item">🖥️<br>Laboratorios Tecnológicos</div>
+            <div class="benefit-item">📅<br>Modalidades Flexibles</div>
+            <div class="benefit-item">🤝<br>Convenios Empresariales</div>
+            <div class="benefit-item">💼<br>Bolsa de Empleo</div>
+        </div>
+    </section>
+
+    <!-- 5. Formulario de Registro -->
+    <section id="registro">
+        <h2 class="section-title">Registro de Candidato</h2>
+        <p class="section-subtitle">&lt; Completa el formulario para reservar tu cupo &gt;</p>
+        <div class="form-container">
+            <form id="inscriptionForm" novalidate>
+                <div class="form-group">
+                    <label for="fullName">Nombre Completo *</label>
+                    <input type="text" id="fullName" placeholder="Ej. Salvador Flores">
+                    <div class="error-message" id="errorName">Ingresa tu nombre completo.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo Electrónico *</label>
+                    <input type="email" id="email" placeholder="ejemplo@correo.com">
+                    <div class="error-message" id="errorEmail">Ingresa un correo electrónico válido.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Número de Teléfono *</label>
+                    <input type="tel" id="phone" placeholder="7000-0000">
+                    <div class="error-message" id="errorPhone">Ingresa tu número de contacto.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="program">Programa de Interés *</label>
+                    <select id="program">
+                        <option value="">-- Selecciona una opción --</option>
+                        <option value="software">Técnico en Desarrollo de Software</option>
+                        <option value="redes">Técnico en Redes Informáticas</option>
+                        <option value="multimedia">Técnico en Diseño Multimedia</option>
+                        <option value="ciberseguridad">Técnico en Ciberseguridad</option>
+                    </select>
+                    <div class="error-message" id="errorProgram">Selecciona un programa académico.</div>
+                </div>
+
+                <button type="submit" class="btn-cta btn-violet" style="width: 100%; padding: 0.9rem; margin-top: 10px;">Enviar Registro</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 6. Testimonios -->
+    <section id="testimonios">
+        <h2 class="section-title">Testimonios</h2>
+        <p class="section-subtitle">&lt; Opiniones de Estudiantes y Graduados &gt;</p>
+        <div class="cards-grid">
+            <div class="testimonial-card">
+                <p>"La formación técnica de INFRAMEN me abrió las puertas para trabajar en desarrollo web rápidamente."</p>
+                <div class="user-info">
+                    <h4>Andrea Gómez</h4>
+                    <span>Graduada de Desarrollo de Software</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p>"Los laboratorios están muy bien equipados y la enseñanza es 100% enfocada en la práctica."</p>
+                <div class="user-info">
+                    <h4>Roberto Martínez</h4>
+                    <span>Estudiante de Redes Informáticas</span>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p>"Los docentes están totalmente preparados y nos guían para enfrentarnos al mundo laboral."</p>
+                <div class="user-info">
+                    <h4>Lucía Hernández</h4>
+                    <span>Estudiante de Ciberseguridad</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Pie de Página -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h4>Contacto Institucional</h4>
+                <p>📍 Dirección: Calle Principal #123, San Salvador</p>
+                <p>📞 Teléfono: +503 2200-0000</p>
+                <p>✉️ Correo: contacto@inframen.edu.sv</p>
+            </div>
+            <div>
+                <h4>Redes Sociales</h4>
+                <p>🌐 Facebook: /INFRAMENOficial</p>
+                <p>📸 Instagram: @inframen_sv</p>
+                <p>🔗 LinkedIn: Instituto Nacional INFRAMEN</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2027 Instituto Nacional General Francisco Menéndez (INFRAMEN) - Departamento de Informática.</p>
+        </div>
+    </footer>
+
+    <!-- Validación con JavaScript -->
+    <script>
+        document.getElementById('inscriptionForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            let isValid = true;
+
+            const name = document.getElementById('fullName');
+            const email = document.getElementById('email');
+            const phone = document.getElementById('phone');
+            const program = document.getElementById('program');
+
+            const errorName = document.getElementById('errorName');
+            const errorEmail = document.getElementById('errorEmail');
+            const errorPhone = document.getElementById('errorPhone');
+            const errorProgram = document.getElementById('errorProgram');
+
+            // Validar Nombre
+            if (name.value.trim() === '') {
+                errorName.style.display = 'block';
+                isValid = false;
+            } else {
+                errorName.style.display = 'none';
+            }
+
+            // Validar Email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email.value.trim())) {
+                errorEmail.style.display = 'block';
+                isValid = false;
+            } else {
+                errorEmail.style.display = 'none';
+            }
+
+            // Validar Teléfono
+            if (phone.value.trim() === '') {
+                errorPhone.style.display = 'block';
+                isValid = false;
+            } else {
+                errorPhone.style.display = 'none';
+            }
+
+            // Validar Selección
+            if (program.value === '') {
+                errorProgram.style.display = 'block';
+                isValid = false;
+            } else {
+                errorProgram.style.display = 'none';
+            }
+
+            if (isValid) {
+                alert('¡Solicitud enviada con éxito! Nos pondremos en contacto contigo pronto.');
+                this.reset();
+            }
+        });
+    </script>
+</body>
+</html>
